@@ -1,5 +1,5 @@
 //import reactLogo from './assets/react.svg';
-import './App.css';
+import './index.css';
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
 import headshot from "./assets/Headshot.png";
 import aesthetic from "./assets/Aesthetic.png";
@@ -21,7 +21,9 @@ function HomePage() {
         <section className="hero">
           <div className="hero-copy">
             <p className="eyebrow">Independent creative</p>
-            <h1>Aaron<br></br>King</h1>
+            <h1>
+              Aaron <span>King</span>
+            </h1>
             <p className="role">Technical Experience Designer</p>
           </div>
           <figure className="portrait-wrap">

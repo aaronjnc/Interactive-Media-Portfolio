@@ -106,9 +106,8 @@ function PhotoStory({ project }: { project: (typeof photoProjects)[number] }) {
           <div className="comparison-layer" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
             {/* Sample treatment until separate original and edited files are supplied. */}
             <img
-              className="comparison-before"
               src={project.before}
-              alt={`${project.alt}, sample before treatment`}
+              alt={`${project.alt}, before editing`}
               loading="lazy"
               draggable={false}
             />
@@ -141,14 +140,15 @@ function Photography() {
   return (
     <div className="page inner-page">
       <header className="page-header">
-          <span>Portfolio</span>
-          <span>Based in Limerick, IE</span>
-        </header>
+        <span>Portfolio</span>
+        <span>Based in Limerick, IE</span>
+      </header>
       <section className="inner-intro">
         <p className="eyebrow">Selected series</p>
         <h1>
           Stories in
-          <br/>still frames.
+          <br />
+          <em>still frames.</em>
         </h1>
         <p className="intro-copy">
           Observational images shaped by color, honest light, and the details that make a place feel

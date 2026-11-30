@@ -1,15 +1,119 @@
-#finalVideo {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
+.film-title h1 {
+  margin: 18px 0 22px;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(64px, 9vw, 144px);
+  line-height: 0.79;
+  letter-spacing: -0.075em;
+  font-weight: 600;
 }
 
-#finalVideo video {
-    position: sticky;
-    top: 0;
+.film-title h1 {
+  font-size: clamp(72px, 10vw, 150px);
+  line-height: 0.82;
 }
 
-#finalVideo p {
-    text-align: justify;
+.film-title h1 em {
+  font-family: Georgia, serif;
+  font-weight: 400;
 }
 
+.film-title {
+  position: relative;
+  padding: 95px 0 60px;
+}
+
+.film-details {
+  position: absolute;
+  right: 0;
+  bottom: 70px;
+  width: 260px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 7px 20px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.film-details span {
+  color: #77766e;
+}
+
+.film-player {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 8.4;
+  object-fit: contain;
+  background: #111;
+}
+
+.film-player:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
+}
+
+@keyframes progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.film-about {
+  padding: 100px 0 130px;
+  display: grid;
+  grid-template-columns: 0.45fr 1.35fr 0.8fr;
+  gap: 4vw;
+}
+
+.film-lead {
+  font-family: "Syne", sans-serif;
+  font-size: clamp(28px, 3.6vw, 52px);
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+}
+
+.film-description {
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.film-description p + p {
+  margin-top: 18px;
+}
+
+@media (max-width: 900px) {
+  .film-details {
+    position: static;
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 640px) {
+  .film-title h1 {
+    font-size: clamp(55px, 19vw, 84px);
+  }
+
+  .film-title {
+    padding-top: 60px;
+  }
+
+  .film-details {
+    width: 100%;
+  }
+
+  .film-player {
+    aspect-ratio: 0.88;
+  }
+
+  .film-about {
+    padding: 65px 0;
+    grid-template-columns: 1fr;
+  }
+
+  .film-description {
+    margin-top: 30px;
+  }
+}

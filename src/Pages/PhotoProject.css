@@ -90,10 +90,6 @@
   pointer-events: none;
 }
 
-.comparison-before {
-  filter: saturate(0.4) contrast(0.85) brightness(1.08);
-}
-
 .comparison-divider {
   position: absolute;
   top: 0;
