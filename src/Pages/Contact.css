@@ -1,0 +1,115 @@
+.contact-main h1 {
+  margin: 18px 0 22px;
+  font-family: "Syne", sans-serif;
+  font-size: clamp(64px, 9vw, 144px);
+  line-height: 0.79;
+  letter-spacing: -0.075em;
+  font-weight: 600;
+}
+
+.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.contact-main {
+  padding: 80px 0 100px;
+}
+
+.contact-main h1 {
+  max-width: 1000px;
+  font-size: clamp(66px, 10.5vw, 158px);
+}
+
+.contact-intro {
+  width: min(420px, 80%);
+  margin: 45px 0 35px;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.email-link {
+  display: inline-block;
+  border-bottom: 2px solid var(--acid);
+  font-family: "Syne", sans-serif;
+  font-size: clamp(18px, 2.5vw, 34px);
+  font-weight: 600;
+}
+
+.copy-button {
+  margin-left: 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.copy-button:hover {
+  background: var(--acid);
+}
+
+.contact-footer {
+  margin-top: auto;
+  padding: 34px 0 5px;
+  border-top: 1px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 50px;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.contact-footer .eyebrow {
+  margin-bottom: 12px;
+}
+
+.contact-footer a {
+  display: block;
+  width: fit-content;
+}
+
+.copyright {
+  align-self: end;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .contact-main h1 {
+    font-size: clamp(55px, 19vw, 84px);
+  }
+
+  .contact-main {
+    padding-top: 65px;
+  }
+
+  .contact-main h1 {
+    font-size: clamp(54px, 17vw, 78px);
+  }
+
+  .email-link {
+    font-size: 17px;
+  }
+
+  .copy-button {
+    display: block;
+    margin: 20px 0 0;
+  }
+
+  .contact-footer {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 18px;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+  }
+}
