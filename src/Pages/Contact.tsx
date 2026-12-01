@@ -3,7 +3,7 @@ import { useState } from "react";
 
 function Contact() {
     const [copied, setCopied] = useState(false);
-    const email = "hello@mayacarter.studio";
+    const email = "aaronkingnc@gmail.com";
 
     const copyEmail = async () => {
         await navigator.clipboard?.writeText(email);
@@ -36,19 +36,19 @@ function Contact() {
             <footer className="contact-footer">
                 <div>
                 <p className="eyebrow">Elsewhere</p>
-                <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">
+                <a href="https://www.linkedin.com/in/aaron-j-king/" target="_blank" rel="noreferrer">
                     LinkedIn
                 </a>
                 </div>
                 <div>
                 <p className="eyebrow">Currently</p>
                 <p>
-                    Brooklyn, New York
+                    Limerick, Ireland
                     <br />
-                    EDT (UTC −4)
+                    GMT
                 </p>
                 </div>
-                <p className="copyright">© 2025 Maya Carter</p>
+                <p className="copyright">© 2026 Aaron King</p>
             </footer>
         </main>
     );

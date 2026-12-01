@@ -1,11 +1,11 @@
 import "./Reflection.css";
 
-const reflectionFiles = import.meta.glob<string>("../assets/reflection/reflection.pdf", {
+const reflectionFiles = import.meta.glob<string>("../assets/Personal_Reflection.pdf", {
   eager: true,
   query: "?url",
   import: "default",
 });
-const pdfUrl = reflectionFiles["../assets/reflection/reflection.pdf"];
+const pdfUrl = reflectionFiles["../assets/Personal_Reflection.pdf"];
 
 function Reflection() {
     return (

@@ -1,48 +1,73 @@
 import "./VideoProject.css";
 import videoProject from "../assets/Cheetah perfume.mp4";
 
+const essayFiles = import.meta.glob<string>("../assets/Videography_Group_Report.pdf", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const essayUrl = essayFiles["../assets/Videography_Group_Report.pdf"];
+
 function VideoProject() {
     return (
         <>
-        <div className="page inner-page film-page">
+        <main className="page inner-page film-page">
             <header className="page-header">
                 <span>Video Project</span>
                 <span>Based in Limerick, IE</span>
             </header>
             <section className="film-title">
-                <p className="eyebrow">Short documentary / 2024</p>
+                <p className="eyebrow">Advertisement / 2026</p>
                 <h1>
-                The Space
+                Perfume
                 <br />
-                <em>Between</em>
+                <em>Advertisement</em>
                 </h1>
                 <div className="film-details">
                 <span>Director</span>
-                <strong>Maya Carter</strong>
+                <strong>Aaron King</strong>
                 <span>Runtime</span>
-                <strong>08:42</strong>
+                <strong>01:55</strong>
                 <span>Location</span>
-                <strong>Nova Scotia</strong>
+                <strong>Limerick, Ireland</strong>
                 </div>
             </section>
             <video className="film-player" controls>
                     <source src={videoProject} type="video/mp4"/>
             </video>
-            <section className="film-about">
-                <p className="eyebrow">Synopsis</p>
-                <p className="film-lead">
-                A quiet portrait of two sisters, a changing coastline, and everything we inherit without
-                words.
-                </p>
-                <div className="film-description">
-                <p>
-                    Shot over seven days along the North Atlantic, <em>The Space Between</em> follows Mara
-                    and Elise as they return to their childhood home for one final summer.
-                </p>
-                <p>The film looks at memory as a landscape: always moving, never entirely gone.</p>
+            <section className="film-essay" aria-labelledby="film-essay-title">
+                <div className="film-essay-toolbar">
+                <div>
+                    <p className="eyebrow">01 / Project essay</p>
+                    <h2 id="film-essay-title">Behind the Commercial.</h2>
                 </div>
+                {essayUrl ? (
+                    <div className="film-essay-actions">
+                    <a href={essayUrl} target="_blank" rel="noreferrer">
+                        Open PDF
+                    </a>
+                    <a href={essayUrl} download="Videography-Project-Essay.pdf">
+                        Download <span aria-hidden="true">↓</span>
+                    </a>
+                    </div>
+                ) : (
+                    <span className="film-essay-badge">PDF document</span>
+                )}
+                </div>
+                <iframe
+                    className="film-essay-viewer"
+                    src={essayUrl}
+                    title="Cheetah Commercial — project essay"
+                    loading="lazy"
+                />
+                <p className="film-essay-note">
+                    Can’t see the essay?{" "}
+                    <a href={essayUrl} target="_blank" rel="noreferrer">
+                        Open the PDF in a new tab.
+                    </a>
+                </p>
             </section>
-        </div>
+        </main>
         </>
     );
 }

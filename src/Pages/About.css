@@ -38,20 +38,25 @@
   gap: 24px;
 }
 
-.about-mark {
-  width: min(100%, 230px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  background: var(--acid);
+.about-portrait {
+  width: min(calc(100% - 12px), 280px);
 }
 
-.about-mark span {
-  font-family: "Syne", sans-serif;
-  font-size: 72px;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-  transform: rotate(-8deg);
+.about-portrait img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.8;
+  object-fit: cover;
+  object-position: center top;
+  box-shadow: 10px 10px 0 var(--acid);
+}
+
+.about-portrait figcaption {
+  margin-top: 24px;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+  text-transform: uppercase;
 }
 
 .about-body h2 {
@@ -130,7 +135,7 @@
     padding: 36px 0 52px;
   }
 
-  .about-mark {
-    width: 150px;
+  .about-portrait {
+    width: min(78%, 280px);
   }
 }

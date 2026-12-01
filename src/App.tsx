@@ -8,6 +8,8 @@ import Contact from "./Pages/Contact";
 import About from "./Pages/About";
 import VideoProject from "./Pages/VideoProject";
 import Reflection from "./Pages/Reflection";
+import logo from "./assets/Cheetah_Logo.jpeg";
+import video_shoot from "./assets/Video_Shoot.jpeg";
 
 function HomePage() {
   return (
@@ -45,9 +47,9 @@ function HomePage() {
             <button className="project-card wide">
               <div className="project-image">
                 <img src={aesthetic}/>
-                <span className="view-pill">
+                <NavLink to="/photo-project" className="view-pill">
                   View project
-                </span>
+                </NavLink>
               </div>
               <div className="project-meta">
                 <h3>Photo Series</h3>
@@ -55,10 +57,10 @@ function HomePage() {
             </button>
             <button className="project-card">
               <div className="project-image">
-                <img src={aesthetic}/>
-                <span className="view-pill">
+                <img src={logo}/>
+                <NavLink to="/video-project" className="view-pill">
                   View project
-                </span>
+                </NavLink>
               </div>
               <div className="project-meta">
                 <h3>Video Project</h3>
@@ -66,10 +68,10 @@ function HomePage() {
             </button>
             <button className="project-card film-card">
               <div className="project-image">
-                <img src={aesthetic}/>
-                <span className="view-pill">
+                <img src={video_shoot}/>
+                <NavLink to="/reflection" className="view-pill">
                   View project
-                </span>
+                </NavLink>
               </div>
               <div className="project-meta">
                 <h3>Video Report</h3>

@@ -1,4 +1,5 @@
 import "./About.css";
+import headshot_edit from "../assets/Headshot_Edit.png";
 
 function About() {
     return (
@@ -15,15 +16,20 @@ function About() {
                 <em>looking closer.</em>
                 </h1>
                 <p className="about-lead">
-                I’m Maya, a visual designer, photographer, and director based in Brooklyn, New York.
+                I’m Aaron, a programmer, technical designer, and interactive experience builder based in Limerick, Ireland.
                 </p>
             </section>
             <section className="about-story" aria-labelledby="about-story-title">
                 <div className="about-side-note">
                 <span className="eyebrow">01 / Perspective</span>
-                <div className="about-mark" aria-hidden="true">
-                    <span>MC.</span>
-                </div>
+                <figure className="about-portrait">
+                    <img
+                    src={headshot_edit}
+                    alt="Maya Carter, visual designer, photographer, and director"
+                    loading="lazy"
+                    />
+                    <figcaption>Maya Carter / Brooklyn, NY</figcaption>
+                </figure>
                 <span className="eyebrow">Curiosity comes first.</span>
                 </div>
                 <div className="about-body">
