@@ -1,3 +1,4 @@
+/* Sets up the color scheme for the website */
 :root {
   --ink: #171713;
   --paper: #f8f7f3;
@@ -6,6 +7,10 @@
   --line: rgba(23, 23, 19, 0.25);
 }
 
+/**
+ * Sets up some default behavior on the website
+ * Scrolling behavior, body of the website, and buttons
+ */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -39,6 +44,7 @@
   min-height: 100vh;
 }
 
+/* Formatting for the header/sidebar to make it appear on the side of the screen */
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
@@ -51,19 +57,7 @@
   flex-direction: column;
 }
 
-.monogram {
-  width: fit-content;
-  font-family: "Syne", sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-  cursor: pointer;
-}
-
-.dot {
-  color: var(--acid);
-}
-
+/* Formatting for the nav group on the sidebar, for centering and spacing */
 .sidebar nav {
   margin: auto 0;
   display: flex;
@@ -71,6 +65,7 @@
   gap: 2px;
 }
 
+/* Formatting for individual menu items */
 .navLink {
   position: relative;
   padding: 15px 0;
@@ -108,18 +103,6 @@
 
 .navLink.active::after {
   height: 28px;
-}
-
-.sidebar-foot {
-  border-top: 1px solid #3b3b36;
-  padding-top: 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: #9b9b92;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
 }
 
 .availability-dot {
@@ -501,8 +484,7 @@ a:hover .arrow.diagonal {
     justify-items: center;
   }
 
-  .nav-item > span:last-child,
-  .sidebar-foot > span:first-child {
+  .nav-item > span:last-child {
     display: none;
   }
 
@@ -560,10 +542,6 @@ a:hover .arrow.diagonal {
   .nav-item.active::after {
     width: 25px;
     height: 3px;
-  }
-
-  .sidebar-foot {
-    display: none;
   }
 
   main {

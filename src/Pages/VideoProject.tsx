@@ -14,14 +14,14 @@ function VideoProject() {
         <main className="page inner-page film-page">
             <header className="page-header">
                 <span>Video Project</span>
-                <span>Based in Limerick, IE</span>
+                <span>November 2026</span>
             </header>
             <section className="film-title">
-                <p className="eyebrow">Advertisement / 2026</p>
+                <p className="eyebrow">Project</p>
                 <h1>
-                Perfume
+                Video
                 <br />
-                <em>Advertisement</em>
+                <em>Production</em>
                 </h1>
                 <div className="film-details">
                 <span>Director</span>
@@ -41,7 +41,6 @@ function VideoProject() {
                     <p className="eyebrow">01 / Project essay</p>
                     <h2 id="film-essay-title">Behind the Commercial.</h2>
                 </div>
-                {essayUrl ? (
                     <div className="film-essay-actions">
                     <a href={essayUrl} target="_blank" rel="noreferrer">
                         Open PDF
@@ -50,9 +49,6 @@ function VideoProject() {
                         Download <span aria-hidden="true">↓</span>
                     </a>
                     </div>
-                ) : (
-                    <span className="film-essay-badge">PDF document</span>
-                )}
                 </div>
                 <iframe
                     className="film-essay-viewer"

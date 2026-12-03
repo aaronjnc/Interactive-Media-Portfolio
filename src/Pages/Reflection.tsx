@@ -11,69 +11,46 @@ function Reflection() {
     return (
         <main className="page reflection-page">
             <header className="page-header">
-                <span>Reflection</span>
-                <span>Based in Limerick, IE</span>
+                <span>Blog</span>
+                <span>November 2026</span>
             </header>
             <section className="reflection-intro" aria-labelledby="reflection-title">
-                <p className="eyebrow">A closer look at my practice</p>
+                <p className="eyebrow">Project</p>
                 <h1 id="reflection-title">
-                Behind
+                Video
                 <br />
-                <em>the work.</em>
+                <em>Blog</em>
                 </h1>
                 <p>
-                A written reflection on the ideas, decisions, and discoveries that shape my creative
-                practice.
+                A written reflection on my work on the video production project.
                 </p>
             </section>
             <section className="reflection-document" aria-labelledby="reflection-document-title">
                 <div className="reflection-toolbar">
                 <div>
-                    <p className="eyebrow">01 / Written reflection</p>
-                    <h2 id="reflection-document-title">Notes on the process</h2>
+                    <h2 id="reflection-document-title">Reflection</h2>
                 </div>
-                {pdfUrl ? (
-                    <div className="reflection-actions">
-                    <a href={pdfUrl} target="_blank" rel="noreferrer">
-                        Open PDF
-                    </a>
-                    <a href={pdfUrl} download="Maya-Carter-Reflection.pdf">
-                        Download <span aria-hidden="true">↓</span>
-                    </a>
-                    </div>
-                ) : (
-                    <span className="reflection-file-type">PDF document</span>
-                )}
+                <div className="reflection-actions">
+                <a href={pdfUrl} target="_blank" rel="noreferrer">
+                    Open PDF
+                </a>
+                <a href={pdfUrl} download="Personal_Reflection.pdf">
+                    Download <span aria-hidden="true">↓</span>
+                </a>
                 </div>
-                {pdfUrl ? (
-                <>
-                    <iframe
-                    className="reflection-viewer"
-                    src={pdfUrl}
-                    title="Maya Carter — written reflection"
-                    loading="lazy"
-                    />
-                    <p className="reflection-viewer-note">
-                    Can’t see the document?{" "}
-                    <a href={pdfUrl} target="_blank" rel="noreferrer">
-                        Open the PDF in a new tab.
-                    </a>
-                    </p>
-                </>
-                ) : (
-                <div className="reflection-empty">
-                    <span className="reflection-paper" aria-hidden="true">
-                    <span>MC.</span>
-                    <i />
-                    <i />
-                    <i />
-                    </span>
-                    <p className="eyebrow">A space for reflection</p>
-                    <h3>The story behind the story.</h3>
-                    <p>The written reflection will be available here once the PDF is added.</p>
-                    <span className="reflection-pending">Not published yet</span>
                 </div>
-                )}
+                <iframe
+                className="reflection-viewer"
+                src={pdfUrl}
+                title="Aaron King — blog entry"
+                loading="lazy"
+                />
+                <p className="reflection-viewer-note">
+                Can’t see the document?{" "}
+                <a href={pdfUrl} target="_blank" rel="noreferrer">
+                    Open the PDF in a new tab.
+                </a>
+                </p>
             </section>
         </main>
     );

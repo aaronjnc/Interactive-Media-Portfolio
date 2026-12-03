@@ -19,12 +19,12 @@ function Contact() {
             <section className="contact-main">
                 <p className="eyebrow">Start a conversation</p>
                 <h1>
-                Have a good
+                Question about
                 <br />
-                story to tell?
+                my work?
                 </h1>
                 <p className="contact-intro">
-                I’m always interested in thoughtful collaborations across design, image-making, and film.
+                I'd love to hear from you and talk about the creative process.
                 </p>
                 <a className="email-link" href={`mailto:${email}`}>
                 {email}

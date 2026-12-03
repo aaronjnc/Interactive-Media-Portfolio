@@ -1,19 +1,19 @@
 import './PhotoProject.css'
-import headshot from "../assets/Headshot.png";
+import headshot from "../assets/Headshot_Thumbnail.png";
 import headshot_edit from "../assets/Headshot_Edit.png";
-import aesthetic from "../assets/Aesthetic.png";
+import aesthetic from "../assets/Aesthetic_Thumbnail.png";
 import aesthetic_edit from "../assets/Aesthetic_Edit.png";
-import passion from "../assets/Passion.jpg";
+import passion from "../assets/Passion_Thumbnail.png";
 import passion_edit from "../assets/Passion_Edit.png";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 
 type PhotoInfo = {
   number: string;
   title: string;
   type: string;
   text: string;
-  before: string;
-  after: string;
+  thumbnail: string;
+  image: string;
   alt: string;
   settings: {
     aperture: string;
@@ -30,8 +30,8 @@ const photoProjects: PhotoInfo[] = [
     title: "Me",
     type: "Headshot / 2026",
     text: "",
-    before: headshot,
-    after: headshot_edit,
+    thumbnail: headshot,
+    image: headshot_edit,
     alt: "Headshot of my face with blurred trees in the background.",
     settings: { aperture: "f/1.9", iso: "640", shutterSpeed: "1/24s" },
     uneditedDescription: "For my headshot my main priority was ensuring that I was the focus of the picture. I increased the aperture to make the background blurry causing my silhouette to pop out in the image more. I still wanted to have the trees in the background to provide some colour and make it a bit more interesting. I had a phone flashlight positioned behind the camera to allow for lighting that was not just natural or my overhead lights. Since this was a still image, I slowed the speed significantly, this also helped as too much light quickly washes me out. When adjusting the ISO I set it to 640 to ensure that there was still light on my face, with how low the shutter speed was, but also that I wasn’t overexposed. When playing around with the settings, turning up the ISO anymore basically caused my face to disappear in the light so I felt this was a nice medium that allowed my features to be seen clearly.",
@@ -42,8 +42,8 @@ const photoProjects: PhotoInfo[] = [
     title: "Plassey\nMill",
     type: "Aesthetic / 2026",
     text: "",
-    before: aesthetic,
-    after: aesthetic_edit,
+    thumbnail: aesthetic,
+    image: aesthetic_edit,
     alt: "A old tower visible through the green trees.",
     settings: { aperture: "f/1.64", iso: "25", shutterSpeed: "1/486s" },
     uneditedDescription: "For my aesthetic image I walked the trail along the Shannon River looking for inspirations. I found this tower, which I believe are the Plassey Mill Ruins, and I felt it was framed perfectly through the trees giving it a bit of a cool but spooky look. When taking the picture, I played around with the aperture a bit until I landed on this level, something may have been wrong with the aperture level but turning it up or down caused it to become blurry. For the speed I set it to 1/486s because I wanted to make sure I captured the leaves in the foreground, but they weren’t moving enough to justify a higher speed. The ISO I set quite low to keep a bit of the darkness to add to the spooky element of the tower. ",
@@ -54,8 +54,8 @@ const photoProjects: PhotoInfo[] = [
     title: "Sunset",
     type: "Passion / 2026",
     text: "",
-    before: passion,
-    after: passion_edit,
+    thumbnail: passion,
+    image: passion_edit,
     alt: "Woman stands in the foreground as the sun sets behind her.",
     settings: { aperture: "f/1.6", iso: "32", shutterSpeed: "1/143s" },
     uneditedDescription: "For my passion image I took a photo of my girlfriend who I have been with for 5 years and came with to Limerick. I wanted to ensure she was the focus of the image so I increased the aperture to f/1.6 to blur the trees a bit, they should be visible to give a pretty background to the image but not be the focal point. The speed did not need to be set that high as it was just of a person standing still, I turned it up a little bit from 1/100s because it was a bit windy. For the ISO, I turned it up to 32 to ensure enough light entered the camera to capture the amazing highlight the setting sun was adding around her.",
@@ -63,90 +63,30 @@ const photoProjects: PhotoInfo[] = [
   },
 ];
 
-function PhotoStory({ project }: { project: (typeof photoProjects)[number] }) {
-  const [position, setPosition] = useState(50);
+function PhotoStory({
+  project,
+  onView,
+}: {
+  project: PhotoInfo;
+  onView: (project: PhotoInfo) => void;
+}) {
   const title = project.title.replace("\n", " ");
-  const updatePosition = (clientX: number, element: HTMLDivElement) => {
-    const { left, width } = element.getBoundingClientRect();
-    setPosition(Math.max(0, Math.min(100, ((clientX - left) / width) * 100)));
-  };
 
   return (
     <article className="photo-story">
       <div className="story-number">{project.number}</div>
-      <div className="story-slider">
-        <div
-          className="story-image comparison"
-          role="slider"
-          tabIndex={0}
-          aria-label={`${title}: compare before and after`}
-          aria-orientation="horizontal"
-          aria-valuemin={0}
-          aria-valuemax={100}
-          aria-valuenow={Math.round(position)}
-          aria-valuetext={`${Math.round(position)}% before, ${100 - Math.round(position)}% after`}
-          onPointerDown={(event) => {
-            if (!event.isPrimary || event.button !== 0) return;
-            event.currentTarget.focus({ preventScroll: true });
-            event.currentTarget.setPointerCapture(event.pointerId);
-            updatePosition(event.clientX, event.currentTarget);
-          }}
-          onPointerMove={(event) => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-              updatePosition(event.clientX, event.currentTarget);
-            }
-          }}
-          onPointerUp={(event) => {
-            if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-              event.currentTarget.releasePointerCapture(event.pointerId);
-            }
-          }}
-          onKeyDown={(event) => {
-            const step = event.shiftKey ? 10 : 1;
-            const changes: Record<string, number> = {
-              ArrowLeft: -step,
-              ArrowDown: -step,
-              ArrowRight: step,
-              ArrowUp: step,
-              PageDown: -10,
-              PageUp: 10,
-            };
-            if (event.key === "Home" || event.key === "End") {
-              event.preventDefault();
-              setPosition(event.key === "Home" ? 0 : 100);
-            } else if (event.key in changes) {
-              event.preventDefault();
-              setPosition((current) => Math.max(0, Math.min(100, current + changes[event.key])));
-            }
-          }}
+      <div className="story-media">
+        <button
+          className="story-image"
+          type="button"
+          onClick={() => onView(project)}
+          aria-label={`View ${title} at full size`}
         >
-          <div className="comparison-layer" style={{ clipPath: `inset(0 0 0 ${position}%)` }}>
-            <img
-              src={project.after}
-              alt={`${project.alt}, after editing`}
-              loading="lazy"
-              draggable={false}
-            />
-            <span className="comparison-label after-label">After</span>
-          </div>
-          <div className="comparison-layer" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}>
-            {/* Sample treatment until separate original and edited files are supplied. */}
-            <img
-              src={project.before}
-              alt={`${project.alt}, before editing`}
-              loading="lazy"
-              draggable={false}
-            />
-            <span className="comparison-label before-label">Before</span>
-          </div>
-          <div className="comparison-divider" style={{ left: `${position}%` }} aria-hidden="true">
-            <span className="comparison-handle">
-              ‹<span />›
-            </span>
-          </div>
-        </div>
-        <p className="comparison-hint">
-          Drag to compare <span>Before / After</span>
+          <img src={project.image} alt={project.alt} loading="lazy" />
+          <span className="image-view-label">View image</span>
+        </button>
+        <p className="image-hint">
+          Click to expand <span>High resolution</span>
         </p>
       </div>
       <div className="story-copy">
@@ -196,30 +136,75 @@ function PhotoStory({ project }: { project: (typeof photoProjects)[number] }) {
   );
 }
 
+function ImageLightbox({
+  project,
+  onClose,
+}: {
+  project: PhotoInfo | null;
+  onClose: () => void;
+}) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (project && !dialog.open) dialog.showModal();
+    if (!project && dialog.open) dialog.close();
+  }, [project]);
+
+  return (
+    <dialog
+      className="image-lightbox"
+      ref={dialogRef}
+      onCancel={onClose}
+      onClose={onClose}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+      aria-label={project ? `${project.title.replace("\n", " ")} expanded image` : "Expanded image"}
+    >
+      {project && (
+        <div className="lightbox-content">
+          <button className="lightbox-close" type="button" onClick={onClose}>
+            Close
+          </button>
+          <img src={project.image} alt={project.alt} />
+          <p>
+            <span>{project.number}</span>
+            {project.title.replace("\n", " ")}
+          </p>
+        </div>
+      )}
+    </dialog>
+  );
+}
+
 function Photography() {
+  const [selectedProject, setSelectedProject] = useState<PhotoInfo | null>(null);
   return (
     <main className="page inner-page">
       <header className="page-header">
-        <span>Portfolio</span>
-        <span>Based in Limerick, IE</span>
+        <span>Photo Series</span>
+        <span>October 2026</span>
       </header>
       <section className="inner-intro">
-        <p className="eyebrow">Selected series</p>
+        <p className="eyebrow">Project</p>
         <h1>
-          Stories in
+          Photography
           <br />
-          <em>still frames.</em>
+          <em>Series.</em>
         </h1>
         <p className="intro-copy">
-          Observational images shaped by color, honest light, and the details that make a place feel
-          alive.
+          Photo series consisting of a headshot, an aesthetic photo, and a passion photo, edited in GIMP.
         </p>
       </section>
       <div className="photo-projects">
         {photoProjects.map((project) => (
-          <PhotoStory key={project.number} project={project} />
+          <PhotoStory key={project.number} project={project} onView={setSelectedProject} />
         ))}
       </div>
+      <ImageLightbox project={selectedProject} onClose={() => setSelectedProject(null)} />
     </main>
   );
 }
