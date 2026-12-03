@@ -1,15 +1,56 @@
-function Contact() {
-    return (
-        <>
-        <main className="container">
+import "./Contact.css";
+import { useState } from "react";
 
-            <section id="contact" className="section contact">
-                <h2>Contact Me</h2>
-                <p>Email: <a href="mailto:aaronkingnc@gmail.com">aaronkingnc@gmail.com</a></p> {/*Email link*/}
-                <p>LinkedIn: <a href="https://www.linkedin.com/in/aaron-j-king/" target="_blank" rel="noopener noreferrer">Aaron King</a></p>
+function Contact() {
+    const [copied, setCopied] = useState(false);
+    const email = "aaronkingnc@gmail.com";
+
+    const copyEmail = async () => {
+        await navigator.clipboard?.writeText(email);
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 1800);
+    };
+    return (
+        <main className="page contact-page">
+            <header className="page-header">
+                <span>Contact</span>
+                <span>Based in Limerick, IE</span>
+            </header>
+            <section className="contact-main">
+                <p className="eyebrow">Start a conversation</p>
+                <h1>
+                Question about
+                <br />
+                my work?
+                </h1>
+                <p className="contact-intro">
+                I'd love to hear from you and talk about the creative process.
+                </p>
+                <a className="email-link" href={`mailto:${email}`}>
+                {email}
+                </a>
+                <button className="copy-button" onClick={copyEmail}>
+                {copied ? "Copied to clipboard" : "Copy email"}
+                </button>
             </section>
+            <footer className="contact-footer">
+                <div>
+                <p className="eyebrow">Elsewhere</p>
+                <a href="https://www.linkedin.com/in/aaron-j-king/" target="_blank" rel="noreferrer">
+                    LinkedIn
+                </a>
+                </div>
+                <div>
+                <p className="eyebrow">Currently</p>
+                <p>
+                    Limerick, Ireland
+                    <br />
+                    GMT
+                </p>
+                </div>
+                <p className="copyright">© 2026 Aaron King</p>
+            </footer>
         </main>
-        </>
     );
 }
 
