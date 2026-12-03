@@ -40,6 +40,7 @@ function HomePage() {
             </h1>
             <p className="role">Technical Experience Designer</p>
           </div>
+          {/*Headshot with a coloured block behind it*/}
           <figure className="portrait-wrap">
             <div className="portrait-accent" />
             <img src={headshot}/>
@@ -103,11 +104,12 @@ function HomePage() {
 
 /**
  * Puts together the header, footer, and the open page to be shown on the website
- * @returns 
+ * @returns the full website with navigation and the current page
  */
 function App() {
   return (
     <>
+    {/*BrowserRouter lets the site change pages without reloading*/}
     <BrowserRouter>
       {/*Sidebar is used for the header (on the side of the screen)*/}
       <aside className="sidebar">

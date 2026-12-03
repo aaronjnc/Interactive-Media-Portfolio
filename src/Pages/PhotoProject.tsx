@@ -1,3 +1,8 @@
+/**
+ * Photography page showing the photo series with camera settings, editing notes, and a full-size image viewer.
+ * By: Aaron King
+ */
+
 import './PhotoProject.css'
 import headshot from "../assets/Headshot_Thumbnail.png";
 import headshot_edit from "../assets/Headshot_Edit.png";
@@ -7,6 +12,9 @@ import passion from "../assets/Passion_Thumbnail.png";
 import passion_edit from "../assets/Passion_Edit.png";
 import { useState, useRef, useEffect } from "react";
 
+/**
+ * Describes the information stored for each photo in the series.
+ */
 type PhotoInfo = {
   number: string;
   title: string;
@@ -24,6 +32,10 @@ type PhotoInfo = {
   editedDescription: string;
 };
 
+/**
+ * List of the three photos and their details, used to build each section of the page.
+ * A "\n" in a title splits it onto two lines.
+ */
 const photoProjects: PhotoInfo[] = [
   {
     number: "01",
@@ -63,6 +75,12 @@ const photoProjects: PhotoInfo[] = [
   },
 ];
 
+/**
+ * Builds one photo section with the image, title, camera settings, and editing notes.
+ * @param project the photo to display
+ * @param onView called when the image is clicked to open it at full size
+ * @returns the photo section element
+ */
 function PhotoStory({
   project,
   onView,
@@ -70,11 +88,14 @@ function PhotoStory({
   project: PhotoInfo;
   onView: (project: PhotoInfo) => void;
 }) {
+  // Single-line version of the title, used for screen reader labels
   const title = project.title.replace("\n", " ");
 
   return (
     <article className="photo-story">
       <div className="story-number">{project.number}</div>
+
+      {/*Clickable image that opens the full-size viewer*/}
       <div className="story-media">
         <button
           className="story-image"
@@ -89,6 +110,8 @@ function PhotoStory({
           Click to expand <span>High resolution</span>
         </p>
       </div>
+
+      {/*Photo type, title (split into lines), and camera settings*/}
       <div className="story-copy">
         <p className="eyebrow">{project.type}</p>
         <h2>
@@ -97,6 +120,7 @@ function PhotoStory({
           ))}
         </h2>
         <p>{project.text}</p>
+        {/*List of camera settings, showing "Not specified" if a value is missing*/}
         <dl className="photo-settings" aria-label={`${title} camera settings`}>
           <div>
             <dt>Aperture</dt>
@@ -112,6 +136,8 @@ function PhotoStory({
           </div>
         </dl>
       </div>
+
+      {/*Notes on the original and edited photo, with placeholder text if none are given*/}
       <div className="photo-process">
         <section aria-labelledby={`unedited-${project.number}`}>
           <h3 id={`unedited-${project.number}`}>
@@ -136,6 +162,12 @@ function PhotoStory({
   );
 }
 
+/**
+ * Pop-up viewer that shows the selected photo at full size over the page.
+ * @param project the photo to show, or null when the viewer is closed
+ * @param onClose called when the viewer should close
+ * @returns the dialog element
+ */
 function ImageLightbox({
   project,
   onClose,
@@ -145,6 +177,7 @@ function ImageLightbox({
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  // Opens the dialog when a photo is selected and closes it when the selection is cleared
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
@@ -159,11 +192,13 @@ function ImageLightbox({
       ref={dialogRef}
       onCancel={onClose}
       onClose={onClose}
+      // Closes the viewer when clicking the dark background outside the image
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
       aria-label={project ? `${project.title.replace("\n", " ")} expanded image` : "Expanded image"}
     >
+      {/*Only renders the image, close button, and caption when a photo is selected*/}
       {project && (
         <div className="lightbox-content">
           <button className="lightbox-close" type="button" onClick={onClose}>
@@ -180,14 +215,22 @@ function ImageLightbox({
   );
 }
 
+/**
+ * Builds the photography page with the intro, every photo section, and the image viewer.
+ * @returns the photography page element
+ */
 function Photography() {
+  // The photo currently open in the full-size viewer (null when closed)
   const [selectedProject, setSelectedProject] = useState<PhotoInfo | null>(null);
   return (
     <main className="page inner-page">
+      {/*Header for the page*/}
       <header className="page-header">
         <span>Photo Series</span>
         <span>October 2026</span>
       </header>
+
+      {/*Intro section with the page title and a short description*/}
       <section className="inner-intro">
         <p className="eyebrow">Project</p>
         <h1>
@@ -199,6 +242,8 @@ function Photography() {
           Photo series consisting of a headshot, an aesthetic photo, and a passion photo, edited in GIMP.
         </p>
       </section>
+
+      {/*Creates a section for each photo in the list*/}
       <div className="photo-projects">
         {photoProjects.map((project) => (
           <PhotoStory key={project.number} project={project} onView={setSelectedProject} />
