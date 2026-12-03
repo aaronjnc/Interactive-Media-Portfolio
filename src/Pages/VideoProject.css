@@ -1,3 +1,4 @@
+/* Base styling for the large page heading */
 .film-title h1 {
   margin: 18px 0 22px;
   font-family: "Syne", sans-serif;
@@ -7,21 +8,25 @@
   font-weight: 600;
 }
 
+/* Overrides the heading size and line height above for this page */
 .film-title h1 {
   font-size: clamp(72px, 10vw, 150px);
   line-height: 0.82;
 }
 
+/* Serif style for the emphasised word in the heading */
 .film-title h1 em {
   font-family: Georgia, serif;
   font-weight: 400;
 }
 
+/* Title section; relative positioning lets the film details sit in its bottom-right corner */
 .film-title {
   position: relative;
   padding: 95px 0 60px;
 }
 
+/* Two-column grid of film details placed in the bottom-right of the title */
 .film-details {
   position: absolute;
   right: 0;
@@ -35,10 +40,12 @@
   letter-spacing: 0.08em;
 }
 
+/* Greys out the detail labels so the values stand out */
 .film-details span {
   color: #77766e;
 }
 
+/* Full-width video player with a dark background behind the video */
 .film-player {
   display: block;
   width: 100%;
@@ -47,22 +54,26 @@
   background: #111;
 }
 
+/* Visible outline when the video player is selected with the keyboard */
 .film-player:focus-visible {
   outline: 2px solid var(--orange);
   outline-offset: 4px;
 }
 
+/* Small note under the video (not currently used on the page) */
 .film-source-note {
   margin-top: 12px;
   color: #6c6b64;
   font-size: 12px;
 }
 
+/* Essay section with spacing and a line above it */
 .film-essay {
   margin-top: 64px;
   border-top: 1px solid var(--ink);
 }
 
+/* Row holding the essay title on the left and the links on the right */
 .film-essay-toolbar {
   display: flex;
   justify-content: space-between;
@@ -71,6 +82,7 @@
   padding: 28px 0;
 }
 
+/* Essay title in the toolbar */
 .film-essay-toolbar h2 {
   margin-top: 10px;
   font-family: "Syne", sans-serif;
@@ -80,6 +92,7 @@
   line-height: 1;
 }
 
+/* Group of "Open PDF" and "Download" links */
 .film-essay-actions {
   display: flex;
   flex-wrap: wrap;
@@ -87,20 +100,24 @@
   font-size: 12px;
 }
 
+/* Underlined style for the action links */
 .film-essay-actions a {
   padding: 10px 0;
   border-bottom: 1px solid currentColor;
 }
 
+/* Space between the link text and the download arrow */
 .film-essay-actions a > span:not(.arrow) {
   margin-left: 8px;
 }
 
+/* Turns the links orange on hover */
 .film-essay-actions a:hover,
 .film-essay-note a:hover {
   color: var(--orange);
 }
 
+/* Small pill-shaped badge (not currently used on the page) */
 .film-essay-badge {
   flex-shrink: 0;
   border: 1px solid var(--line);
@@ -111,6 +128,7 @@
   text-transform: uppercase;
 }
 
+/* Embedded PDF viewer sized to most of the screen height */
 .film-essay-viewer {
   display: block;
   width: 100%;
@@ -120,6 +138,7 @@
   background: #eae8e0;
 }
 
+/* Placeholder box for when no essay is available (not currently used on the page) */
 .film-essay-empty {
   min-height: 340px;
   padding: 56px 24px;
@@ -133,6 +152,7 @@
   text-align: center;
 }
 
+/* Heading inside the placeholder box */
 .film-essay-empty h3 {
   margin: 20px 0 16px;
   font-family: "Syne", sans-serif;
@@ -142,6 +162,7 @@
   line-height: 1;
 }
 
+/* Body text inside the placeholder box */
 .film-essay-empty > p:not(.eyebrow) {
   max-width: 340px;
   font-size: 13px;
@@ -149,21 +170,25 @@
   color: #6c6b64;
 }
 
+/* Spacing above the badge inside the placeholder box */
 .film-essay-empty .film-essay-badge {
   margin-top: 28px;
 }
 
+/* Backup note under the essay viewer */
 .film-essay-note {
   margin-top: 16px;
   font-size: 12px;
   line-height: 1.6;
 }
 
+/* Underlined link in the backup note */
 .film-essay-note a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+/* Tablet layout: moves the film details under the heading instead of floating beside it */
 @media (max-width: 900px) {
   .film-details {
     position: static;
@@ -171,6 +196,7 @@
   }
 }
 
+/* Mobile layout: smaller heading, taller video, stacked toolbar, and a shorter viewer */
 @media (max-width: 640px) {
   .film-title h1 {
     font-size: clamp(55px, 19vw, 84px);

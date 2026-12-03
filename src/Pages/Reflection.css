@@ -1,7 +1,9 @@
+/* Spacing around the intro section */
 .reflection-intro {
   padding: 95px 0 72px;
 }
 
+/* Large page heading */
 .reflection-intro h1 {
   margin: 24px 0 36px;
   font-family: "Syne", sans-serif;
@@ -11,11 +13,13 @@
   font-weight: 600;
 }
 
+/* Serif style for the emphasised word in the heading */
 .reflection-intro h1 em {
   font-family: Georgia, serif;
   font-weight: 400;
 }
 
+/* Short description pushed to the right side of the intro */
 .reflection-intro > p:last-child {
   max-width: 380px;
   margin-left: auto;
@@ -23,10 +27,12 @@
   line-height: 1.7;
 }
 
+/* Line above the document section */
 .reflection-document {
   border-top: 1px solid var(--ink);
 }
 
+/* Row holding the document title on the left and the links on the right */
 .reflection-toolbar {
   display: flex;
   justify-content: space-between;
@@ -35,6 +41,7 @@
   padding: 28px 0;
 }
 
+/* Document title in the toolbar */
 .reflection-toolbar h2 {
   margin-top: 10px;
   font-family: "Syne", sans-serif;
@@ -44,6 +51,7 @@
   line-height: 1.1;
 }
 
+/* Small pill-shaped badges (not currently used on the page) */
 .reflection-file-type,
 .reflection-pending {
   flex-shrink: 0;
@@ -55,6 +63,7 @@
   text-transform: uppercase;
 }
 
+/* Group of "Open PDF" and "Download" links */
 .reflection-actions {
   display: flex;
   flex-wrap: wrap;
@@ -62,20 +71,24 @@
   font-size: 12px;
 }
 
+/* Underlined style for the action links */
 .reflection-actions a {
   border-bottom: 1px solid currentColor;
   padding: 10px 0;
 }
 
+/* Turns the links orange on hover */
 .reflection-actions a:hover,
 .reflection-viewer-note a:hover {
   color: var(--orange);
 }
 
+/* Space between the link text and the download arrow */
 .reflection-actions a > span:not(.arrow) {
   margin-left: 8px;
 }
 
+/* Embedded PDF viewer sized to most of the screen height */
 .reflection-viewer {
   display: block;
   width: 100%;
@@ -85,17 +98,20 @@
   background: #eae8e0;
 }
 
+/* Backup note under the viewer */
 .reflection-viewer-note {
   margin-top: 16px;
   font-size: 12px;
   line-height: 1.6;
 }
 
+/* Underlined link in the backup note */
 .reflection-viewer-note a {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
+/* Placeholder box for when no document is available (not currently used on the page) */
 .reflection-empty {
   min-height: 440px;
   padding: 56px 24px;
@@ -107,6 +123,7 @@
   text-align: center;
 }
 
+/* Small tilted paper illustration used in the placeholder */
 .reflection-paper {
   width: 80px;
   height: 104px;
@@ -118,6 +135,7 @@
   transform: rotate(-7deg);
 }
 
+/* Text at the top of the paper illustration */
 .reflection-paper > span {
   display: block;
   margin-bottom: 12px;
@@ -127,6 +145,7 @@
   text-align: left;
 }
 
+/* Thin lines that look like writing on the paper illustration */
 .reflection-paper i {
   display: block;
   height: 1px;
@@ -134,10 +153,12 @@
   background: var(--line);
 }
 
+/* Makes the last line shorter, like the end of a paragraph */
 .reflection-paper i:last-child {
   width: 65%;
 }
 
+/* Heading inside the placeholder box */
 .reflection-empty h3 {
   margin: 16px 0;
   font-family: "Syne", sans-serif;
@@ -147,6 +168,7 @@
   font-weight: 600;
 }
 
+/* Body text inside the placeholder box */
 .reflection-empty > p:not(.eyebrow) {
   max-width: 340px;
   font-size: 13px;
@@ -154,10 +176,12 @@
   color: #6c6b64;
 }
 
+/* Spacing above the pending badge */
 .reflection-pending {
   margin-top: 28px;
 }
 
+/* Mobile layout: smaller heading, stacked toolbar, and a shorter viewer */
 @media (max-width: 640px) {
   .reflection-intro {
     padding: 65px 0 52px;

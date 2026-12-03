@@ -1,3 +1,4 @@
+/* Base styling for the large contact page heading */
 .contact-main h1 {
   margin: 18px 0 22px;
   font-family: "Syne", sans-serif;
@@ -7,6 +8,7 @@
   font-weight: 600;
 }
 
+/* Makes the page fill the screen so the footer sits at the bottom */
 .contact-page {
   min-height: 100vh;
   display: flex;
@@ -14,15 +16,18 @@
   background: var(--paper);
 }
 
+/* Spacing around the main contact section */
 .contact-main {
   padding: 80px 0 100px;
 }
 
+/* Overrides the heading size above to make it slightly larger and limits its width */
 .contact-main h1 {
   max-width: 1000px;
   font-size: clamp(66px, 10.5vw, 158px);
 }
 
+/* Intro paragraph under the heading */
 .contact-intro {
   width: min(420px, 80%);
   margin: 45px 0 35px;
@@ -30,6 +35,7 @@
   line-height: 1.6;
 }
 
+/* Large email link with a coloured underline */
 .email-link {
   display: inline-block;
   border-bottom: 2px solid var(--acid);
@@ -38,6 +44,7 @@
   font-weight: 600;
 }
 
+/* Pill-shaped button for copying the email */
 .copy-button {
   margin-left: 20px;
   padding: 10px 14px;
@@ -51,10 +58,12 @@
   transition: background 180ms ease;
 }
 
+/* Fills the copy button with the accent colour on hover */
 .copy-button:hover {
   background: var(--acid);
 }
 
+/* Footer pushed to the bottom of the page and split into three columns */
 .contact-footer {
   margin-top: auto;
   padding: 34px 0 5px;
@@ -66,15 +75,18 @@
   line-height: 1.8;
 }
 
+/* Spacing under the small labels in the footer */
 .contact-footer .eyebrow {
   margin-bottom: 12px;
 }
 
+/* Puts each footer link on its own line */
 .contact-footer a {
   display: block;
   width: fit-content;
 }
 
+/* Small copyright text aligned to the bottom of the footer */
 .copyright {
   align-self: end;
   font-size: 10px;
@@ -82,6 +94,7 @@
   letter-spacing: 0.08em;
 }
 
+/* Mobile layout: smaller text, stacked button, and a two-column footer */
 @media (max-width: 640px) {
   .contact-main h1 {
     font-size: clamp(55px, 19vw, 84px);
@@ -91,6 +104,7 @@
     padding-top: 65px;
   }
 
+  /* Overrides the mobile heading size above */
   .contact-main h1 {
     font-size: clamp(54px, 17vw, 78px);
   }
@@ -99,6 +113,7 @@
     font-size: 17px;
   }
 
+  /* Moves the copy button below the email link */
   .copy-button {
     display: block;
     margin: 20px 0 0;
@@ -109,6 +124,7 @@
     gap: 32px 18px;
   }
 
+  /* Copyright spans the full width on its own row */
   .copyright {
     grid-column: 1 / -1;
   }
