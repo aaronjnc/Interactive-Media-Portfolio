@@ -110,7 +110,7 @@ function App() {
   return (
     <>
     {/*BrowserRouter lets the site change pages without reloading*/}
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       {/*Sidebar is used for the header (on the side of the screen)*/}
       <aside className="sidebar">
         {/*Navlinks are the interactable buttons you click on to navigate to new pages*/}
